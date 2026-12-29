@@ -1,10 +1,16 @@
 # atlas-070-wilsonic-mts-esp
 
-Automates Erv Wilson's microtonal scales via MTS-ESP
+**Ratio lattice** · Remap pitches and send per-note bends.
+
+![Atlas 070 Ratio lattice CLAP editor with Divisions, Span, Blend and Stretch controls](docs/screenshot.png)
+
+[More in MIDI and tuning](https://github.com/offlineartisan/gedk-atlas#midi-and-tuning) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
 Built from [marcus-w-hobbs/Wilsonic-MTS-ESP](https://github.com/marcus-w-hobbs/Wilsonic-MTS-ESP) (MIT) as a real-time stereo CLAP plugin (Sampler / MIDI / Utility) with an embedded software-rendered Arcade Phosphor UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+
+Upstream project description — Automates Erv Wilson's microtonal scales via MTS-ESP
 
 ## Download (Linux & macOS CLAP)
 
