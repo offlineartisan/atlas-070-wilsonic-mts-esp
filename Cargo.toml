@@ -1,6 +1,6 @@
 [package]
 name = "atlas-070-wilsonic-mts-esp"
-version = "0.5.0"
+version = "0.5.1"
 edition = "2024"
 license = "MIT"
 description = "Automates Erv Wilson's microtonal scales via MTS-ESP"
