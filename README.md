@@ -2,22 +2,26 @@
 
 **Ratio lattice** · Remap pitches and send per-note bends.
 
-![Atlas 070 Ratio lattice Split-Flap CLAP editor with Divisions, Span, Blend and Stretch controls](docs/screenshot.png)
+![Atlas 070 Ratio lattice Split-Flap editor with Divisions, Span, Blend and Stretch controls](docs/screenshot.png)
 
 [More in MIDI and tuning](https://github.com/offlineartisan/gedk-atlas#midi-and-tuning) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
-Built from [marcus-w-hobbs/Wilsonic-MTS-ESP](https://github.com/marcus-w-hobbs/Wilsonic-MTS-ESP) (MIT) as a real-time stereo CLAP plugin (Sampler / MIDI / Utility) with an embedded software-rendered Split-Flap UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+Built from [marcus-w-hobbs/Wilsonic-MTS-ESP](https://github.com/marcus-w-hobbs/Wilsonic-MTS-ESP) (MIT) as a real-time stereo CLAP and VST3 plugin (Sampler / MIDI / Utility) with an embedded software-rendered Split-Flap UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
 
 Upstream project description — Automates Erv Wilson's microtonal scales via MTS-ESP
 
-## Download (Linux & macOS CLAP)
+## Download
 
-Prebuilt CLAP binaries are published on the [Releases](https://github.com/offlineartisan/atlas-070-wilsonic-mts-esp/releases) page:
+Choose a format from [GitHub Releases](https://github.com/offlineartisan/atlas-070-wilsonic-mts-esp/releases). Extract the archive and copy the entire file or bundle to the folder shown. Rescan in your host.
 
-- **Linux (`x86_64`)**: `atlas-070-wilsonic-mts-esp-linux-x86_64.clap.tar.gz` — extract `atlas-070-wilsonic-mts-esp.clap` to `~/.clap/`
-- **macOS (`arm64`)**: `atlas-070-wilsonic-mts-esp-macos-arm64.clap.tar.gz` — extract `atlas-070-wilsonic-mts-esp.clap` bundle to `~/Library/Audio/Plug-Ins/CLAP/`
+| Platform | CLAP | VST3 |
+|---|---|---|
+| Linux x86-64 | `~/.clap/` | `~/.vst3/` |
+| macOS Apple silicon | `~/Library/Audio/Plug-Ins/CLAP/` | `~/Library/Audio/Plug-Ins/VST3/` |
+
+The [complete VST3 suite](https://github.com/offlineartisan/gedk-atlas/releases) includes this device. Install either the suite or individual VST3s to avoid duplicate class IDs. The Mac builds are ad hoc signed and unnotarized. Gatekeeper may block downloaded bundles.
 
 ## Editor
 
@@ -25,16 +29,17 @@ The **Split-Flap** panel uses GEDK’s native controls. Drag vertically to adjus
 
 ## Build from Source
 
-Use Rust 1.95+ and the [Atlas build kit](https://github.com/offlineartisan/gedk-atlas/tree/6544bfecb5038a3be0ee7e4e5ea670ba800785c5/build-kit) for the matching GEDK controls, DSP and fonts. From this checkout, run
+Use the [Atlas 0.5 build kit](https://github.com/offlineartisan/gedk-atlas/tree/659b10b50d8a095da327afb5d6cd53f6c7f653f0/build-kit) with Rust 1.95+ and Python 3.9+. From this checkout, run
 
 ```bash
-git clone --depth 1 https://github.com/offlineartisan/gedk-atlas.git ../gedk-atlas
+git clone https://github.com/offlineartisan/gedk-atlas.git ../gedk-atlas
+git -C ../gedk-atlas checkout --detach 659b10b50d8a095da327afb5d6cd53f6c7f653f0
 bash ../gedk-atlas/build-kit/build.sh .
 ```
 
-The native CLAP file or Apple Silicon bundle is written to `dist/`. Mac builds are ad hoc signed.
+The helper builds both formats in `dist/` using the pinned GEDK sources and dependencies.
 
 ## Built With
 
-- **[GEDK](https://github.com/offlineartisan/gedk)** — Rust audio DSP and UI toolkit
-- Upstream attribution and third-party notices: [NOTICES.md](./NOTICES.md)
+- [GEDK](https://github.com/offlineartisan/gedk) provides Rust DSP and UI controls.
+- [Project credits](NOTICES.md) and [adapter licenses](ADAPTER-NOTICES.md)
